@@ -3,17 +3,24 @@
 # Actions (free for public repos). When something goes down, Upptime opens a GitHub Issue assigned to
 # wendle36508, which sends Tanner an email and a GitHub app notification; the issue closes itself
 # when the site is back. Status page: https://wendle36508.github.io/cover-status/
+# Copy this file to the root of the cover-status repo, replacing the template's .upptimerc.yml.
 
 owner: wendle36508
 repo: cover-status
 
 sites:
+  # The three pages must also contain "css/brand.css" (every Cover page loads it, through any redesign).
+  # Without it the check counts the page as down, so a parked or wrong page (like GoDaddy's on Nov 29)
+  # raises an alert even though it answers 200. Supported by upptime/uptime-monitor v1.46.5 (src/update.ts).
   - name: Homepage
     url: https://covergiving.com/
+    __dangerous__body_down_if_text_missing: "css/brand.css"
   - name: Sign-in page
     url: https://covergiving.com/signin.html
+    __dangerous__body_down_if_text_missing: "css/brand.css"
   - name: Sponsor page
-    url: https://covergiving.com/give.html
+    url: https://covergiving.com/sponsor.html
+    __dangerous__body_down_if_text_missing: "css/brand.css"
   - name: Sign-in service
     url: https://qclasffvdviuugczaway.supabase.co/auth/v1/health
     headers:
