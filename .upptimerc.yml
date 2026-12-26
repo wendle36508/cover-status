@@ -31,6 +31,9 @@ sites:
     url: https://qclasffvdviuugczaway.supabase.co/functions/v1/stripe-webhook
   - name: Nightly Stripe check
     url: https://qclasffvdviuugczaway.supabase.co/functions/v1/stripe-sync
+  # Answers 503 when the email job stops or emails get stuck. Cover's own alerts travel by email, so an outside check matters.
+  - name: Email sender
+    url: https://qclasffvdviuugczaway.supabase.co/functions/v1/sponsor-email
 
 assignees:
   - wendle36508
